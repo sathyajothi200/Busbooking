@@ -1,0 +1,172 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: white;
+    color: navy;
+}
+
+header {
+    background: navy;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: yellow;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    min-height: 480px;
+    padding: 70px 7%;
+    color: white;
+    background:
+        linear-gradient( navy, navy),
+        url("https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 30px;
+}
+
+.search-box {
+    background: white;
+    color: #0d1523;
+    padding: 25px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 15px;
+    align-items: end;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccd4e2;
+    border-radius: 6px;
+}
+
+button {
+    padding: 13px 18px;
+    background: #ff963d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #e97820;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.container > h1 {
+    margin-bottom: 20px;
+}
+
+.container > p {
+    margin-bottom: 20px;
+}
+
+.bus-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: white;
+    margin: 20px 0;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #10254412;
+}
+
+.bus-card h3 {
+    margin-bottom: 10px;
+}
+
+.bus-card p {
+    margin-top: 8px;
+    color: #64718a;
+}
+
+.bus-card h2 {
+    color: #1749cb;
+    margin-bottom: 12px;
+}
+
+.booking-form {
+    max-width: 550px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+}
+
+.booking-form label {
+    margin-bottom: 18px;
+}
+
+.booking-form button {
+    width: 100%;
+}
+
+#confirmation {
+    margin-top: 20px;
+}
+
+@media (max-width: 750px) {
+    .hero {
+        padding: 45px 5%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+}

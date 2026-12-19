@@ -1,0 +1,101 @@
+
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>🚌 BusGo</h2>
+    <nav><a href="index.html">Home</a></nav>
+</header>
+
+<main class="container">
+    <h1>Passenger Details</h1>
+
+    <div class="bus-card">
+        <div>
+            <p id="route"></p>
+            <p id="date"></p>
+            <p id="bus"></p>
+            <h2 id="price"></h2>
+        </div>
+    </div>
+
+    <form id="bookingForm" class="booking-form">
+        <label>Passenger Name
+            <input type="text" id="name" required>
+        </label>
+
+        <label>Mobile Number
+            <input type="tel" id="phone"
+                   pattern="[0-9]{10}" maxlength="10"
+                   placeholder="10 digit mobile number" required>
+        </label>
+
+        <label>Number of Seats
+            <select id="seats">
+                <option value="1">1 Seat</option>
+                <option value="2">2 Seats</option>
+                <option value="3">3 Seats</option>
+                <option value="4">4 Seats</option>
+                <option value="5">5 Seats</option>
+                <option value="6">6 Seats</option>
+            </select>
+        </label>
+
+        <h2 id="total"></h2>
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+    <div id="confirmation"></div>
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const bus = params.get("bus") || "BlueLine Express";
+const from = params.get("from") || "Chennai";
+const to = params.get("to") || "Coimbatore";
+const date = params.get("date") || "";
+const price = Number(params.get("price")) || 899;
+
+document.getElementById("route").textContent = from + " → " + to;
+document.getElementById("date").textContent = "Date: " + date;
+document.getElementById("bus").textContent = "Bus: " + bus;
+document.getElementById("price").textContent =
+    "Ticket price: ₹" + price;
+
+const seats = document.getElementById("seats");
+const total = document.getElementById("total");
+
+function updateTotal() {
+    total.textContent = "Total: ₹" + (price * Number(seats.value));
+}
+
+seats.addEventListener("change", updateTotal);
+updateTotal();
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value;
+    const count = Number(seats.value);
+
+    document.getElementById("confirmation").innerHTML= </div>`;
+        </div>`;
+});
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+    })[c]);
+}
+</script>
+</body>
+</html>

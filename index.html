@@ -1,0 +1,76 @@
+
+<html>/
+    <mark>hi</mark>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusGo - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2> BusGo</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="buses.html">Buses</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>BUS BOOKING SYSTEM</h1>
+    <p>Book your bus tickets easily and travel comfortably.</p>
+
+    <form id="searchForm" class="search-box">
+        <label>From
+            <select id="from">
+                <option>Chennai</option>
+                <option>Coimbatore</option>
+                <option>Bengaluru</option>
+                <option>Madurai</option>
+                <option>Trichy</option>
+            </select>
+        </label>
+
+        <label>To
+            <select id="to">
+                <option>Coimbatore</option>
+                <option>Chennai</option>
+                <option>Bengaluru</option>
+                <option>Madurai</option>
+                <option>Trichy</option>
+            </select>
+        </label>
+
+        <label>Journey Date
+            <input type="date" id="date" required>
+        </label>
+
+        <button type="submit">Search Buses</button>
+    </form>
+</section>
+
+<script>
+const dateInput = document.getElementById("date");
+dateInput.min = new Date().toLocaleDateString("en-CA");
+dateInput.value = dateInput.min;
+
+document.getElementById("searchForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const from = document.getElementById("from").value;
+    const to = document.getElementById("to").value;
+    const date = dateInput.value;
+
+    if (from === to) {
+        alert("Please select different cities!");
+        return;
+    }
+
+    const params = new URLSearchParams({from, to, date});
+    window.location.href = "buses.html?" + params.toString();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Buses</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>BusGo</h2>
+    <nav><a href="index.html">Home</a></nav>
+</header>
+
+<main class="container">
+    <h1 id="route">Available Buses</h1>
+    <p id="journeyDate"></p>
+
+    <div class="bus-card">
+        <div>
+            <h3>BlueLine Express</h3>
+            <p>AC Sleeper</p>
+            <p>Departure: 9:30 PM</p>
+        </div>
+        <div>
+            <h2>₹899</h2>
+            <button onclick="book('BlueLine Express', 899)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <div class="bus-card">
+        <div>
+            <h3>Royal Roadways</h3>
+            <p>AC Seater</p>
+            <p>Departure: 10:15 PM</p>
+        </div>
+        <div>
+            <h2>₹749</h2>
+            <button onclick="book('Royal Roadways', 749)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <div class="bus-card">
+        <div>
+            <h3>GreenMiles Travels</h3>
+            <p>Non-AC Sleeper</p>
+            <p>Departure: 8:45 PM</p>
+        </div>
+        <div>
+            <h2>₹599</h2>
+            <button onclick="book('GreenMiles Travels', 599)">
+                Book Now
+            </button>
+        </div>
+    </div>
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const from = params.get("from") || "Chennai";
+const to = params.get("to") || "Coimbatore";
+const date = params.get("date") || "";
+
+document.getElementById("route").textContent = from + " → " + to;
+document.getElementById("journeyDate").textContent =
+    "Journey date: " + date;
+
+function book(busName, price) {
+    const booking = new URLSearchParams({
+        from: from,
+        to: to,
+        date: date,
+        bus: busName,
+        price: price
+    });
+
+    window.location.href = "booking.html?" + booking.toString();
+}
+</script>
+
+</body>
+</html>
